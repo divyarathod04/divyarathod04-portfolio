@@ -1,9 +1,9 @@
 const PROJECT_DOCS = {
   adidas: {
-    title: "Adidas Global Sales Performance Dashboard & EDA",
+    title: "Adidas Global Sales Analytics",
     status: "Completed",
     overview:
-      "End-to-end Exploratory Data Analysis (EDA) and data quality audit of Adidas US retail sales (2020–2021, 9,648 invoice rows) using Python (pandas, numpy, matplotlib) and Claude's data-analysis-eda skill.",
+      "End-to-end Exploratory Data Analysis (EDA) and data quality audit of Adidas US retail sales (2020–2021, 9,648 invoice rows) using Python (pandas, numpy, matplotlib).",
     problem:
       "Raw sales spreadsheets contained blank spacer rows, adjacent Excel regression artifacts, and hidden calculation discrepancies that could distort executive KPIs.",
     implementation: [
@@ -14,9 +14,8 @@ const PROJECT_DOCS = {
     code: `# Verified in eda_analysis.py\ndf['calc_sales'] = df['Price per Unit'] * df['Units Sold']\ndf['sales_is_10x'] = (df['Total Sales'] / df['calc_sales']).round(3).eq(10)\n# 3,886 rows (40.3%) flagged as 10x Price x Units`,
     learned:
       "Always validate calculated revenue columns before trusting headline KPIs and communicate sensitivity-adjusted figures transparently.",
-    readmeUrl: "../projects/11-adidas-sales-eda-dashboard/README.md",
-    demoUrl: "https://github.com/divyarathod04",
-    demoLabel: "GitHub (@divyarathod04)"
+    demoUrl: "https://github.com/divyarathod04/Adidas-Sales-Analytics-Dashboard",
+    demoLabel: "Open GitHub Repo"
   },
   "mobile-retail": {
     title: "Mobile Retail & Customer Ratings Analytics",
@@ -32,12 +31,11 @@ const PROJECT_DOCS = {
     ],
     code: `Dataset Fields (Sheet1):\nBrand | City | Customer Name | Customer Rating | Date Hierarchy\nDay Name | Mobile Model | Payment Method | Price Per Unit | [DAX] Average`,
     learned:
-      "Designing multi-visual Power BI dashboards with coordinated slicers and iterating layout clarity from monthly to daily granularity.",
-    readmeUrl: "../projects/12-mobile-retail-customer-ratings-analytics/README.md"
+      "Designing multi-visual Power BI dashboards with coordinated slicers and iterating layout clarity from monthly to daily granularity."
   },
   rag: {
-    title: "RAG-Powered Customer Support Agent (Petal & Bloom Skincare)",
-    status: "Completed Local Prototype (8/8 Tests Passing)",
+    title: "Petal & Bloom — RAG Customer Support Agent",
+    status: "Completed Prototype (8/8 Tests Passing)",
     overview:
       "Policy-grounded Customer Support Assistant built with Python, Streamlit, and a local FAISS vector database. Supports Gemini API (gemini-2.5-flash + text-embedding-004) with automatic offline TF-IDF + FAISS fallback.",
     problem:
@@ -51,58 +49,52 @@ const PROJECT_DOCS = {
     code: `pytest -v (tests/test_rag.py)\n8 passed in 13.87s:\n- test_policy_chunking_covers_all_sections PASSED\n- test_return_within_5_days PASSED\n- test_refund_after_20_days_escalates PASSED\n- test_tracking_number_escalates_as_personal_order_info PASSED`,
     learned:
       "Building modular RAG pipelines with deterministic offline fallbacks and automated pytest verification for grounding & escalation.",
-    readmeUrl: "../projects/08-rag-customer-support-agent/README.md"
+    demoUrl: "https://github.com/divyarathod04/petal-bloom-rag-support-agent",
+    demoLabel: "Open GitHub Repo"
   },
   finova: {
-    title: "FINOVA – Personal Finance Tracker",
-    status: "Completed (Live Claude Artifact)",
+    title: "FINOVA — Personal Finance Tracker",
+    status: "Live Prototype (Claude Artifact)",
     overview:
-      "Interactive personal finance tracker web application built and published as a Claude Artifact to help students and early-career users organize income and expenses.",
+      "AI-assisted personal finance tracker web application prototype built and published as an interactive Claude Artifact to help organize income and expenses.",
     problem:
-      "Students and freshers often struggle to maintain visibility over day-to-day spending without complex spreadsheets.",
+      "Students and early-career users often struggle to maintain visibility over day-to-day spending without complex spreadsheets.",
     implementation: [
       "Designed and published as an interactive Claude Artifact.",
-      "Live demo URL verified in Work Done.docx and visible in Claude Workspace."
+      "Live prototype URL verified in project records."
     ],
     learned:
-      "Translating a personal finance tracking use case into a clean, interactive AI-generated web application.",
-    readmeUrl: "../projects/01-finova-personal-finance-tracker/README.md",
+      "Translating a personal finance tracking use case into a clean, interactive AI-assisted prototype.",
     demoUrl: "https://claude.ai/artifact/UZHroTRUnDwZSbjf64wPbk",
     demoLabel: "Open Live Artifact"
   },
-  "fridge-chef": {
-    title: "Fridge Chef – AI Recipe Assistant",
-    status: "Completed (Live Claude Artifact)",
+  email: {
+    title: "Professional Email Assistant",
+    status: "Completed (Custom Gemini Skill)",
     overview:
-      "Interactive AI recipe assistant published as a Claude Artifact that helps users turn available kitchen ingredients into practical meal ideas.",
+      "Custom Gemini Skill (professional-email-assistant) built to draft concise, polite, and structured emails for internship applications, HR follow-ups, and business communication.",
     problem:
-      "Deciding what to cook with limited or leftover ingredients at home often leads to food waste and wasted time.",
+      "Freshers often struggle to maintain professional tone in job communication or risk sending overly emotional replies.",
     implementation: [
-      "Designed and published as an interactive Claude Artifact.",
-      "Live demo URL verified in Work Done.docx and visible in Claude Workspace."
+      "Configured Role, Objective, Context, Output Format, and Notes (<200 words, no fabricated details).",
+      "Verified with live tests: Data Analyst internship email, HR follow-up, and adversarial rude-email guardrail test."
     ],
     learned:
-      "Designing an everyday consumer AI assistant focused on practical utility and prompt-driven UI.",
-    readmeUrl: "../projects/02-fridge-chef-ai-recipe-assistant/README.md",
-    demoUrl: "https://claude.ai/artifact/CjsVCYxMYXQ9nDCaaRr9sG",
-    demoLabel: "Open Live Artifact"
+      "Writing deterministic skill instructions with explicit refusal and constructive redirection guardrails."
   },
-  portfolio: {
-    title: "Personal Portfolio Website",
-    status: "Live (Lovable) + New Local Build",
+  workspace: {
+    title: "Claude AI Workspace",
+    status: "Completed (Reusable Toolkit)",
     overview:
-      "Centralized Data Analytics & AI portfolio showcasing verified projects, real screenshots, honest status labels, and organized documentation.",
+      "Configured Claude AI workspace with active connectors (Canva, Figma, GitHub, Google Calendar, Spotify) and 9 packaged .skill archives for Data Analytics and career prep.",
     problem:
-      "Needed a recruiter-friendly web presence separating completed work from prototypes and documenting verified technical skills.",
+      "Repeating ad-hoc prompts for SQL, Python EDA, Excel, Power BI reviews, and interview prep creates inconsistent results.",
     implementation: [
-      "Original live site hosted on Lovable (divyarathod04-portfolio.lovable.app).",
-      "New standalone responsive HTML5/CSS3/JS build in Organized_Portfolio/portfolio-website with pastel aesthetic theme, lightbox, and interactive README modal."
+      "Packaged 9 .skill files: sql-query-generator, python-data-analysis, excel-data-analysis, power-bi-dashboard-reviewer, ai-prompt-engineering-assistant, project-documentation-writer, resume-ats-optimizer, linkedin-content-creator, interview-preparation-coach.",
+      "Set up dedicated Claude Projects for Analytics, AI Learning, and Career Prep."
     ],
     learned:
-      "Structuring technical case studies with verifiable evidence, clean responsive UI, and transparent engineering standards.",
-    readmeUrl: "../projects/03-personal-portfolio-website/README.md",
-    demoUrl: "https://divyarathod04-portfolio.lovable.app/",
-    demoLabel: "Visit Lovable Site"
+      "Designing modular, single-purpose AI skills that enforce factual honesty and repeatable workflows."
   },
   acr: {
     title: "Analyst Prompt & ACR Framework",
@@ -118,60 +110,28 @@ const PROJECT_DOCS = {
       "04_Connector: Google Drive connector lab with read-only / allow-once safety checklist."
     ],
     learned:
-      "How interview prompting and ACR self-critique reduce hallucinations and expose missing evidence.",
-    readmeUrl: "../projects/04-analyst-prompt-acr-framework/README.md"
-  },
-  email: {
-    title: "Professional Email Assistant",
-    status: "Completed (Custom Gemini Skill)",
-    overview:
-      "Custom Gemini Skill (professional-email-assistant) built to draft concise, polite, and structured emails for internship applications, HR follow-ups, and business communication.",
-    problem:
-      "Freshers often struggle to maintain professional tone in job communication or risk sending overly emotional replies.",
-    implementation: [
-      "Configured Role, Objective, Context, Output Format, and Notes (<200 words, no fabricated details).",
-      "Verified with live tests: Data Analyst internship email, HR follow-up, and adversarial rude-email guardrail test."
-    ],
-    learned:
-      "Writing deterministic skill instructions with explicit refusal and constructive redirection guardrails.",
-    readmeUrl: "../projects/06-professional-email-assistant/README.md"
-  },
-  workspace: {
-    title: "Claude AI Workspace & 9 Career Skills",
-    status: "Completed (Reusable Toolkit)",
-    overview:
-      "Configured Claude AI workspace with active connectors (Canva, Figma, GitHub, Google Calendar, Spotify) and 9 packaged .skill archives for Data Analytics and career prep.",
-    problem:
-      "Repeating ad-hoc prompts for SQL, Python EDA, Excel, Power BI reviews, and interview prep creates inconsistent results.",
-    implementation: [
-      "Packaged 9 .skill files: sql-query-generator, python-data-analysis, excel-data-analysis, power-bi-dashboard-reviewer, ai-prompt-engineering-assistant, project-documentation-writer, resume-ats-optimizer, linkedin-content-creator, interview-preparation-coach.",
-      "Set up dedicated Claude Projects for Analytics, AI Learning, and Career Prep."
-    ],
-    learned:
-      "Designing modular, single-purpose AI skills that enforce factual honesty and repeatable workflows.",
-    readmeUrl: "../projects/10-claude-ai-workspace/README.md"
+      "How interview prompting and ACR self-critique reduce hallucinations and expose missing evidence."
   },
   n8n: {
-    title: "Customer Support Triage Automation (n8n)",
+    title: "Customer Support Triage Automation",
     status: "Prototype / Work in Progress (Not Deployed)",
     overview:
-      "Visual n8n workflow automation prototype designed to triage incoming Gmail support emails, classify and draft replies via OpenAI + Structured Output Parser, save Gmail drafts, and log to Google Sheets.",
+      "Visual n8n workflow automation prototype designed to triage incoming Gmail support messages, classify and draft replies via OpenAI + Structured Output Parser, save Gmail drafts, and log to Google Sheets.",
     problem:
       "Manually reading, categorizing, drafting replies for, and logging support emails is slow and repetitive.",
     implementation: [
       "Built 6-node workflow: Gmail Trigger -> OpenAI Classify & Draft Reply -> Prepare Fields -> Save Reply as Draft -> Build Log Row -> Log to Google Sheets.",
       "Human-in-the-loop safety: saves replies as drafts rather than auto-sending.",
-      "Current limitation: Google Sheets node shows configuration warning; not deployed to production."
+      "Current limitation: Google Sheets node still requires final credential/mapping setup (not deployed)."
     ],
     learned:
-      "Designing human-in-the-loop automation and structured LLM output parsing for downstream logging.",
-    readmeUrl: "../projects/07-customer-support-triage-automation/README.md"
+      "Designing human-in-the-loop automation and structured LLM output parsing for downstream logging."
   },
   lyzr: {
-    title: "Multi-Agent Systems (Lyzr Studio Prototypes)",
-    status: "Prototype / Testing Stage (Not Deployed)",
+    title: "Multi-Agent Systems",
+    status: "Experimental Prototype (Not Deployed)",
     overview:
-      "Exploration of role-specific AI agents in Lyzr Studio: AI Signal Briefing (daily AI/Data Analytics news researcher) and Job & Internship Research Assistant (Gujarat & Remote India tracker).",
+      "Experimental multi-agent project in Lyzr Studio exploring task delegation across role-specific agents: AI Signal Briefing and Job & Internship Research Assistant.",
     problem:
       "Freshers spend hours manually filtering daily AI/analytics news and tracking entry-level job applications.",
     implementation: [
@@ -180,22 +140,20 @@ const PROJECT_DOCS = {
       "Tested Job Application Tracker with fictional sample data (ABC Technologies, XYZ Analytics)."
     ],
     learned:
-      "Enforcing strict verification rules so agents refuse to fabricate sources when live tools are unavailable.",
-    readmeUrl: "../projects/09-multi-agent-systems/README.md"
+      "Enforcing strict verification rules so agents refuse to fabricate sources when live tools are unavailable."
   },
   glowpure: {
-    title: "GlowPure – Luxury Lip Serum AI Advertisement",
+    title: "GlowPure — AI Video Advertisement",
     status: "Completed (Creative AI Video)",
     overview:
-      "AI-generated commercial product video advertisement for GlowPure Lip Serum featuring shimmer swatches, studio shoot atmosphere, close-up application, and final crystal pedestal reveal.",
+      "AI-assisted luxury lip serum advertising concept featuring shimmer swatches, studio shoot atmosphere, close-up application, and final crystal pedestal reveal.",
     problem:
       "Traditional luxury beauty product commercials require studio shoots, lighting crews, and high production budgets.",
     implementation: [
       "Produced multi-shot video deliverable (glowpure_lip_serum_ad.mp4) with cohesive luxury beauty aesthetics."
     ],
     learned:
-      "Directing visual pacing, lighting mood, and brand consistency in generative AI video production.",
-    readmeUrl: "../projects/05-glowpure-lip-serum-ai-ad/README.md"
+      "Directing visual pacing, lighting mood, and brand consistency in generative AI video production."
   }
 };
 
@@ -233,6 +191,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Project category filter pills
+  const filterPills = document.querySelectorAll(".filter-pill");
+  const projectGroups = document.querySelectorAll(".project-group[data-group]");
+
+  filterPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const selected = pill.getAttribute("data-filter");
+      filterPills.forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+
+      projectGroups.forEach((group) => {
+        const match = selected === "all" || group.getAttribute("data-group") === selected;
+        group.classList.toggle("hidden-group", !match);
+        if (match) {
+          group.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+        }
+      });
+    });
+  });
+
   // Screenshot lightbox modal
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightboxImg");
@@ -260,7 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Cute Pastel README / Details Modal
+  // Cute Pastel Project Details Modal
   const readmeModal = document.getElementById("readmeModal");
   const readmeStatus = document.getElementById("readmeStatus");
   const readmeTitle = document.getElementById("readmeTitle");
@@ -275,7 +253,7 @@ document.addEventListener("DOMContentLoaded", () => {
     readmeStatus.textContent = doc.status;
     readmeTitle.textContent = doc.title;
 
-    let html = `
+    const html = `
       <div class="readme-section">
         <h4>Overview</h4>
         <p>${doc.overview}</p>
@@ -299,9 +277,6 @@ document.addEventListener("DOMContentLoaded", () => {
     let footerHtml = "";
     if (doc.demoUrl) {
       footerHtml += `<a href="${doc.demoUrl}" target="_blank" rel="noopener noreferrer" class="link-btn link-btn-primary">${doc.demoLabel}</a>`;
-    }
-    if (doc.readmeUrl) {
-      footerHtml += `<a href="${doc.readmeUrl}" target="_blank" class="link-btn">Open Raw README.md</a>`;
     }
     footerHtml += `<button type="button" class="link-btn" id="readmeCloseBtn">Close</button>`;
     readmeFooter.innerHTML = footerHtml;
@@ -339,7 +314,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Subtle pastel sparkle burst on button / pill clicks
   const sparkleColors = ["#ec4899", "#8b5cf6", "#14b8a6", "#f59e0b"];
-  document.querySelectorAll(".btn, .link-btn").forEach((el) => {
+  document.querySelectorAll(".btn, .link-btn, .filter-pill").forEach((el) => {
     el.addEventListener("click", (e) => {
       for (let i = 0; i < 5; i++) {
         const dot = document.createElement("span");
